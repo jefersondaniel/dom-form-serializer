@@ -165,6 +165,28 @@ describe('deserializing an object into a form', () => {
     })
   })
 
+  describe('when deserializing an array input of text fields', () => {
+    let form
+
+    beforeEach(() => {
+      form = domify(
+        '<form>' +
+        '<input type="text" name="foo[]">' +
+        '<input type="text" name="foo[]">' +
+        '<input type="text" name="foo[]">' +
+        '</form>'
+      )
+      deserialize(form, { foo: ['baz', 'biz'] })
+    })
+
+    it('should return result as array', () => {
+      const fields = form.querySelectorAll('[name="foo[]"]')
+      expect(fields[0].value).to.equal('baz')
+      expect(fields[1].value).to.equal('biz')
+      expect(fields[2].value).to.equal('')
+    })
+  })
+
   describe('when deserializing into a button', () => {
     let result, value
 
